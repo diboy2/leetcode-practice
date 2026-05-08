@@ -1,4 +1,6 @@
-# Longest Substring Without Repeating Characters
+# Time Complexity: O(n) where n is string length
+# Space Complexity: O(min(n, m)) where m is size of character set
+
 def sliding_window(s):
     l, r = 0, 0
     char_set = set()

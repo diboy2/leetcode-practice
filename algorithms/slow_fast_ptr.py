@@ -3,13 +3,16 @@ class LinkedListNode:
         self.val = val
         self.next_ptr = next_ptr
 
+# Time Complexity: O(n) where n is number of nodes (fast pointer traverses at most n/2 steps)
+# Space Complexity: O(1) - only uses two pointers
+
 def slow_fast_ptr(head:LinkedListNode):
     if head is None:
         return False
     fast, slow = head, head
 
     while fast and fast.next_ptr:
-        slow = slow.next_ptr
+        slow = slow.next_ptrgtg
         fast = fast.next_ptr.next_ptr
         if fast == slow:
             print("There is a cycle")

@@ -1,3 +1,7 @@
+# Linked List Operations
+# Time Complexity: insert/pop at head - O(1), search - O(n)
+# Space Complexity: O(n) where n is number of nodes
+
 class ListNode:
     def __init__(self, val=None, next_ptr=None, prev_ptr=None):
         self.val = val
@@ -44,7 +48,7 @@ class DoubleLinkedList:
             # Move pointer to next node
             self.head.next_ptr = node.next_ptr
             # Detach next node from previous node
-            self.head.next_ptr.prev_ptr = self.head
+            node.next_ptr.prev_ptr= self.head
             # Detach popped node
             node.next_ptr = None
             node.prev_ptr = None
@@ -55,23 +59,19 @@ class DoubleLinkedList:
         if self.tail.prev_ptr != self.head:
             node = self.tail.prev_ptr
             self.tail.prev_ptr = node.prev_ptr
-            self.tail.prev_ptr.next_ptr = self.tail
+            node.prev_ptr.next_ptr = self.tail
             node.next_ptr = None
             node.prev_ptr = None
             return node.val
         return None
 
     def insert_left(self, val):
-        node = ListNode(val)
-        node.next_ptr = self.head.next_ptr
-        node.prev_ptr = self.head
+        node = ListNode(val,self.head.next_ptr, self.head)
         self.head.next_ptr.prev_ptr = node
         self.head.next_ptr = node
 
     def insert_right(self, val):
-        node = ListNode(val)
-        node.prev_ptr = self.tail.prev_ptr
-        node.next_ptr = self.tail
+        node = ListNode(val, self.tail, self.tail.prev_ptr)
         self.tail.prev_ptr.next_ptr = node
         self.tail.prev_ptr = node
 

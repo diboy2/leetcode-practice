@@ -1,3 +1,6 @@
+# Time Complexity: O(n log n) where n is array length (due to sort)
+# Space Complexity: O(1) or O(n) depending on sort implementation
+
 def two_pointer(arr, target_sum):
     arr.sort()
     i,j = 0, len(arr)-1

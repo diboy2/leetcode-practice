@@ -1,4 +1,5 @@
-# Time Complexity: O(n)
+# Time Complexity: O(α(n)) ≈ O(1) per operation, where α is inverse Ackermann function (effectively constant)
+# Space Complexity: O(n) for parent and rank arrays, where n is number of nodes
 
 def union_find(num_nodes, adj_list):
     rank = [ 1 for _ in range(num_nodes)]

@@ -1,8 +1,9 @@
 import collections
-
+# Time Complexity: O(L) for string of length L
+# Space Complexity: O(L) for string of length L (in the worst case, each char is unique)
 class TrieNode:
     def __init__(self):
-        self.isWord = False
+        self.is_word = False
         self.neighbors = collections.defaultdict(TrieNode)
 
 class Trie:
@@ -13,7 +14,7 @@ class Trie:
         curr = self.root
         for letter in word:
             curr = curr.neighbors[letter]
-        curr.isWord = True
+        curr.is_word = True
 
     def search(self, word: str):
         curr = self.root
@@ -21,7 +22,7 @@ class Trie:
             if letter not in curr.neighbors:
                 return False
             curr = curr.neighbors[letter]
-        return curr.isWord
+        return curr.is_word
 
 if __name__ == "__main__":
     trie = Trie()

@@ -1,3 +1,6 @@
+# Time Complexity: O(E log V) where V is vertices and E is edges (using min-heap)
+# Space Complexity: O(V + E) for visited set and adjacency list
+
 import heapq
 import collections
 

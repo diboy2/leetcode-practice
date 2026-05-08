@@ -1,3 +1,6 @@
+# Time Complexity: O(V + E) where V is vertices and E is edges (Kahn's algorithm)
+# Space Complexity: O(V + E) for in-degree array and adjacency list
+
 import collections
 def topological_sort(num_vertices, adj_list):
     in_degrees = [ 0 for _ in range(num_vertices)]

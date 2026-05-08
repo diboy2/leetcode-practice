@@ -1,15 +1,20 @@
+# Time Complexity: O((V + E) log V) where V is vertices and E is edges
+# Space Complexity: O(V) for distance array and priority queue
+
 import heapq
 def dijkstra(adj_list, start, num_nodes):
     min_heap = [(0, start)]
-    #use min_paths for visited
-    
+    visited = set()
+
     min_paths = []
     while min_heap:
         u_dist, u = heapq.heappop(min_heap)
-        min_paths.append((u_dist,u))
-        for v_dist,v in adj_list[u]:
+        if u in visited:
+            continue
+        visited.add(u)
+        min_paths.append((u_dist, u))
+        for v_dist, v in adj_list[u]:
             if v not in visited:
-                visited.add(v)
                 heapq.heappush(min_heap, (u_dist + v_dist, v))
     return min_paths
 

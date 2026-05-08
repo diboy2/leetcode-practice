@@ -1,3 +1,6 @@
+# Time Complexity: O(1) for all bit operations
+# Space Complexity: O(1) - uses constant extra space
+
 def test_kth_bit_set(num, k):
     """Test if kth bit is set"""
     return (num & (1 << k)) != 0
