@@ -1,20 +1,18 @@
 # Time Complexity: O((V + E) log V) where V is vertices and E is edges
-# Space Complexity: O(V) for distance array and priority queue
+# Space Complexity: O(V) for distance dictionary and priority queue
 
 import heapq
 def dijkstra(adj_list, start, num_nodes):
     min_heap = [(0, start)]
-    visited = set()
+    min_paths = {}
 
-    min_paths = []
     while min_heap:
         u_dist, u = heapq.heappop(min_heap)
-        if u in visited:
+        if u in min_paths:
             continue
-        visited.add(u)
-        min_paths.append((u_dist, u))
+        min_paths[u] = u_dist
         for v_dist, v in adj_list[u]:
-            if v not in visited:
+            if v not in min_paths:
                 heapq.heappush(min_heap, (u_dist + v_dist, v))
     return min_paths
 
@@ -28,7 +26,7 @@ if __name__ == "__main__":
         2: []
     }
     result_1 = dijkstra(adj_1, 0, 3)
-    expected_1 = [(0, 0), (5, 1), (8, 2)]
+    expected_1 = {0: 0, 1: 5, 2: 8}
     assert result_1 == expected_1, f"Test 1 failed: {result_1} != {expected_1}"
     print(f"Test 1 passed: {result_1}")
 
@@ -42,7 +40,7 @@ if __name__ == "__main__":
         2: []
     }
     result_2 = dijkstra(adj_2, 0, 3)
-    expected_2 = [(0, 0), (1, 1), (3, 2)]
+    expected_2 = {0: 0, 1: 1, 2: 3}
     assert result_2 == expected_2, f"Test 2 failed: {result_2} != {expected_2}"
     print(f"Test 2 passed: {result_2}")
 
@@ -53,7 +51,7 @@ if __name__ == "__main__":
         2: []
     }
     result_3 = dijkstra(adj_3, 0, 3)
-    expected_3 = [(0, 0), (1, 1)]
+    expected_3 = {0: 0, 1: 1}
     assert result_3 == expected_3, f"Test 3 failed: {result_3} != {expected_3}"
     print(f"Test 3 passed: {result_3}")
 
